@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Buck_ConverterNew") (type "KiCad") (uri "${KIPRJMOD}/Buck_ConverterNew.kicad_sym") (options "") (descr ""))
+)

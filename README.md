@@ -8,7 +8,7 @@ A synchronous buck converter built around the Analog Devices [LTC3624](https://w
 
 | Phase | Goal | Status |
 |---|---|---|
-| 1 | Fixed 5 V / 2 A output from a 9 to 15 V input | PCB layout complete, simulation next |
+| 1 | Fixed 5 V / 2 A output from a 9 to 15 V input | Layout and simulation complete, ready to order |
 | 2 | Potentiometer-adjustable output, 3 to 10 V | Planned |
 | 3 | LCD showing voltage, current, power and temperature | Planned |
 
@@ -31,8 +31,22 @@ A synchronous buck converter built around the Analog Devices [LTC3624](https://w
 
 - **Synchronous and monolithic:** the LTC3624 contains both power MOSFETs, so the converter needs only an inductor, capacitors and a feedback divider.
 - **Output voltage:** set by R1 = 73.2 kΩ and R2 = 10 kΩ, giving V<sub>OUT</sub> = 0.6 V × (1 + R1/R2) = 4.99 V.
-- **Inductor:** 4.7 µH gives about 40% ripple current at the 15 V maximum input. The Coilcraft XAL5030 is rated for 6.7 A, well above the regulator's 3.6 A maximum current limit.
-- **Input protection:** the regulator's absolute maximum input is 17 V, close to the 15 V operating maximum. A 47 µF electrolytic capacitor (C1) damps the voltage spike that occurs when a supply is plugged into ceramic input capacitors.
+- **Inductor:** 6.8 µH gives about 25% ripple current at the 15 V maximum input. A smaller value would let the peak inductor current reach the regulator's 2.4 A minimum current limit once inductor tolerance and the slowest switching frequency are included, cutting the 2 A output short. The Coilcraft XAL5050 is rated for 6 A, well above the regulator's 3.6 A maximum current limit.
+- **Feedforward capacitor:** C5 (180 pF) across R1 speeds up the control loop's response, roughly halving the output dip and overshoot during a load step.
+- **Input protection:** the regulator's absolute maximum input is 17 V, close to the 15 V operating maximum. Plugging a live supply into ceramic input capacitors makes the input ring to nearly twice the supply voltage. A 100 µF electrolytic capacitor (C1), whose internal resistance damps the ringing, keeps the peak at about 15 V.
+
+### Simulation
+
+The design was verified in LTspice with Analog Devices' LTC3624 model.
+
+![LTspice load-step and hot-plug results](images/simulation.png)
+
+| Test | Result |
+|---|---|
+| Steady state, 12 V in, 2 A out | 4.99 V output, under 5 mV ripple, about 92% efficiency |
+| Input range, 9 to 15 V, with inductor tolerance | Peak inductor current stays below the 2.4 A minimum current limit |
+| Load step, 0.2 A to 2 A and back | Output stays within 4.80 to 5.17 V and settles in under 100 µs |
+| Hot-plug, 15 V through 1 µH of cable | Input peaks at 15.1 V, versus 27 V without C1 |
 
 ### PCB
 
@@ -50,11 +64,12 @@ A synchronous buck converter built around the Analog Devices [LTC3624](https://w
 | Ref | Value | Package | Part |
 |---|---|---|---|
 | U1 | LTC3624 buck regulator | DFN-8 3×3 mm | Analog Devices `LTC3624EDD#PBF` |
-| L1 | 4.7 µH, 6.7 A saturation | 5.3 × 5.5 mm | Coilcraft `XAL5030-472MEC` |
-| C1 | 47 µF 25 V aluminum electrolytic | 6.3 × 7.7 mm SMD | |
+| L1 | 6.8 µH, 6 A saturation | 5.3 × 5.5 mm | Coilcraft `XAL5050-682MEC` |
+| C1 | 100 µF 25 V aluminum electrolytic | 6.3 × 7.7 mm SMD | Panasonic `EEE-FK1E101XP` |
 | C2 | 10 µF 25 V X7R | 1206 | |
 | C3 | 2.2 µF 10 V X7R | 0805 | |
 | C4 | 47 µF 16 V X5R/X7R | 1210 | |
+| C5 | 180 pF 50 V C0G (feedforward) | 0603 | |
 | R1 | 73.2 kΩ 1% | 0805 | |
 | R2 | 10 kΩ 1% | 0805 | |
 | R3 | 100 kΩ (power-good pull-up) | 0805 | |
@@ -71,6 +86,8 @@ Buck_Converter/
     Buck_ConverterV1.kicad_pcb   PCB layout
     Buck_ConverterNew.kicad_sym  Project symbol library
     footprints.pretty/           Vendor LTC3624 footprints
+    Buck_ConverterV1_sim.asc     LTspice simulation: steady state and load step
+    Buck_ConverterV1_hotplug.asc LTspice simulation: hot-plug input transient
 ```
 
 ## References

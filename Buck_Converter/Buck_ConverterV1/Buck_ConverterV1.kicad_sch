@@ -1703,7 +1703,7 @@
 		(uuid "4a59605b-bc7c-42ad-acb2-ba421f1c947c")
 	)
 	(junction
-		(at 231.14 87.63)
+		(at 236.22 87.63)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4f206475-13f1-40f9-8c04-e5ca0eb5d046")
@@ -1749,6 +1749,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "91d2f111-d8f1-4294-84ad-928efc5b7603")
+	)
+	(junction
+		(at 223.52 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dc612ed4-d145-4898-8bf7-fc8bf67d917c")
 	)
 	(junction
 		(at 73.66 87.63)
@@ -1888,6 +1894,16 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 87.63) (xy 223.52 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "452323ce-6bf7-4540-9968-583a93ff45b3")
+	)
+	(wire
+		(pts
 			(xy 147.32 113.03) (xy 147.32 118.11)
 		)
 		(stroke
@@ -1918,7 +1934,7 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 87.63) (xy 231.14 88.9)
+			(xy 236.22 87.63) (xy 236.22 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1998,7 +2014,7 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 96.52) (xy 231.14 102.87)
+			(xy 236.22 96.52) (xy 236.22 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2048,6 +2064,16 @@
 	)
 	(wire
 		(pts
+			(xy 213.36 96.52) (xy 223.52 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b16558d5-0205-4626-a107-3918987cfcfe")
+	)
+	(wire
+		(pts
 			(xy 152.4 68.58) (xy 152.4 69.85)
 		)
 		(stroke
@@ -2068,13 +2094,13 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 87.63) (xy 248.92 87.63)
+			(xy 223.52 87.63) (xy 248.92 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e8b7100d-c0f1-4092-9812-77ae23a3e0a4")
+		(uuid "cb9718ae-e1a4-4559-8583-0813eac50e30")
 	)
 	(wire
 		(pts
@@ -2098,7 +2124,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 87.63) (xy 231.14 87.63)
+			(xy 213.36 87.63) (xy 223.52 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2129,7 +2155,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47uF"
+		(property "Value" "100uF"
 			(at 92.71 93.0909 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2948,7 +2974,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uH"
+		(property "Value" "6.8uH"
 			(at 198.12 85.09 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2958,7 +2984,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL5030-XXX"
+		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL5050-XXX"
 			(at 198.12 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3254,7 +3280,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 231.14 102.87 0)
+		(at 236.22 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3265,7 +3291,7 @@
 		(fields_autoplaced yes)
 		(uuid "64b6bef7-8061-4ec8-960a-d335fcae91c0")
 		(property "Reference" "#PWR06"
-			(at 231.14 109.22 0)
+			(at 236.22 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3276,7 +3302,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 231.14 107.95 0)
+			(at 236.22 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3286,7 +3312,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 231.14 102.87 0)
+			(at 236.22 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3297,7 +3323,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 102.87 0)
+			(at 236.22 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3308,7 +3334,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 231.14 102.87 0)
+			(at 236.22 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3806,7 +3832,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 231.14 92.71 0)
+		(at 236.22 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3817,7 +3843,7 @@
 		(fields_autoplaced yes)
 		(uuid "c36db095-848e-40b3-bf51-2895f852b790")
 		(property "Reference" "C4"
-			(at 234.95 91.4399 0)
+			(at 240.03 91.4399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3828,7 +3854,7 @@
 			)
 		)
 		(property "Value" "47uF"
-			(at 234.95 93.9799 0)
+			(at 240.03 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3839,7 +3865,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 232.1052 96.52 0)
+			(at 237.1852 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3850,7 +3876,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 92.71 0)
+			(at 236.22 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3861,7 +3887,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 231.14 92.71 0)
+			(at 236.22 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3959,6 +3985,88 @@
 			(project "Buck_ConverterV1"
 				(path "/0406f940-7be7-4cfc-9b10-47722b8c99b9"
 					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 223.52 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d246debe-aa3b-4089-8c92-3f7a87131c23")
+		(property "Reference" "C5"
+			(at 227.33 91.4399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "180pF"
+			(at 227.33 93.9799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 224.4852 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 223.52 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c8cb971-36d9-435e-9559-455ae66aa4f3")
+		)
+		(pin "2"
+			(uuid "f83350bb-5bf4-4217-9d3a-efadcfcf83d3")
+		)
+		(instances
+			(project "Buck_ConverterV1"
+				(path "/0406f940-7be7-4cfc-9b10-47722b8c99b9"
+					(reference "C5")
 					(unit 1)
 				)
 			)

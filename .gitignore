@@ -1,0 +1,13 @@
+# KiCad local and temporary files
+*.kicad_prl
+*.lck
+*.bak
+*-backups/
+fp-info-cache
+_autosave-*
+
+# LTspice generated files
+*.raw
+*.log
+*.net
+*.db
